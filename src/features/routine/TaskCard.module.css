@@ -1,0 +1,146 @@
+.item {
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 84px;
+  padding: 14px 18px;
+  border-radius: var(--radius-lg);
+  text-align: left;
+  background: linear-gradient(135deg, oklch(0.7 0.13 var(--hue) / 0.2), oklch(1 0 0 / 0.06));
+  border: 2px solid oklch(0.8 0.12 var(--hue) / 0.42);
+  box-shadow: 0 10px 30px -18px oklch(0.6 0.16 var(--hue));
+  backdrop-filter: blur(12px);
+  transition:
+    background 400ms ease,
+    border-color 400ms ease,
+    opacity 400ms ease,
+    min-height 400ms var(--ease-out);
+}
+
+/* The next task glows and gently breathes. */
+.card[data-current='true'] {
+  border-color: oklch(0.88 0.12 var(--hue));
+  background: linear-gradient(135deg, oklch(0.72 0.14 var(--hue) / 0.36), oklch(1 0 0 / 0.08));
+  animation: glow 2.6s ease-in-out infinite;
+}
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 0 0 oklch(0.8 0.14 var(--hue) / 0.5), 0 12px 32px -16px oklch(0.6 0.16 var(--hue)); }
+  50% { box-shadow: 0 0 0 7px oklch(0.8 0.14 var(--hue) / 0), 0 12px 32px -16px oklch(0.6 0.16 var(--hue)); }
+}
+
+.card[data-done='true'] {
+  min-height: 64px;
+  background: oklch(1 0 0 / 0.04);
+  border-color: oklch(1 0 0 / 0.08);
+  box-shadow: none;
+}
+
+/* ---------- Checkbox ---------- */
+
+.check {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid oklch(1 0 0 / 0.35);
+  transition: border-color 300ms ease;
+}
+.card[data-done='true'] .check {
+  border-color: oklch(0.82 0.13 var(--hue));
+}
+
+.checkFill {
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, oklch(0.88 0.12 var(--hue)), oklch(0.72 0.16 var(--hue)));
+  box-shadow: 0 0 16px oklch(0.8 0.14 var(--hue) / 0.7);
+}
+
+.checkMark {
+  position: relative;
+  width: 24px;
+  height: 24px;
+}
+.checkMark path {
+  fill: none;
+  stroke: oklch(0.22 0.06 285);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sparks {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.sparks i {
+  grid-area: 1 / 1;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: oklch(0.92 0.12 var(--hue));
+  box-shadow: 0 0 8px oklch(0.92 0.12 var(--hue));
+}
+.sparks i:nth-child(even) {
+  background: var(--moon);
+  box-shadow: 0 0 8px var(--moon);
+}
+
+/* ---------- Content ---------- */
+
+.emoji {
+  flex: none;
+  font-size: 2.2rem;
+  line-height: 1;
+  transition: filter 400ms ease, font-size 400ms var(--ease-out);
+}
+.card[data-done='true'] .emoji {
+  font-size: 1.7rem;
+  filter: grayscale(0.6) opacity(0.7);
+}
+
+.label {
+  flex: 1;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: color 400ms ease;
+}
+.card[data-done='true'] .label {
+  color: var(--text-faint);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  font-size: 1.1rem;
+}
+
+.now {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: oklch(0.88 0.12 var(--hue));
+  color: oklch(0.22 0.06 285);
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card[data-current='true'] {
+    animation: none;
+  }
+}

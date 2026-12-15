@@ -1,0 +1,77 @@
+.sheet {
+  width: min(100%, 560px);
+  max-width: 100%;
+  max-height: 88dvh;
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  color: var(--text);
+  background: linear-gradient(180deg, oklch(0.27 0.07 285), oklch(0.2 0.06 285));
+  box-shadow: 0 -20px 60px -20px oklch(0 0 0 / 0.6), inset 0 1px 0 oklch(1 0 0 / 0.12);
+  overscroll-behavior: contain;
+
+  /* Slide up on open, down on close – pure CSS thanks to @starting-style. */
+  opacity: 0;
+  translate: 0 60px;
+  transition:
+    opacity 220ms ease,
+    translate 420ms var(--spring),
+    overlay 420ms allow-discrete,
+    display 420ms allow-discrete;
+}
+.sheet[open] {
+  opacity: 1;
+  translate: 0 0;
+}
+@starting-style {
+  .sheet[open] {
+    opacity: 0;
+    translate: 0 60px;
+  }
+}
+
+.sheet::backdrop {
+  background: oklch(0.08 0.05 285 / 0);
+  transition:
+    background 300ms ease,
+    overlay 300ms allow-discrete,
+    display 300ms allow-discrete;
+}
+.sheet[open]::backdrop {
+  background: oklch(0.08 0.05 285 / 0.62);
+}
+@starting-style {
+  .sheet[open]::backdrop {
+    background: oklch(0.08 0.05 285 / 0);
+  }
+}
+
+.panel {
+  display: grid;
+  gap: 16px;
+  padding: 10px 20px calc(var(--safe-bottom) + 22px);
+}
+
+.handle {
+  justify-self: center;
+  width: 44px;
+  height: 5px;
+  border-radius: 3px;
+  background: oklch(1 0 0 / 0.22);
+}
+
+.title {
+  font-size: 1.35rem;
+  text-align: center;
+}
+
+.message {
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.buttons {
+  display: grid;
+  gap: 6px;
+}

@@ -1,0 +1,135 @@
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 70% at 50% -10%, var(--night-3) 0%, transparent 60%),
+    /* Faint glow on the horizon, so the treeline reads as a silhouette. */
+    radial-gradient(90% 22% at 50% 100%, oklch(0.42 0.12 265 / 0.55) 0%, transparent 100%),
+    linear-gradient(180deg, var(--night-2) 0%, var(--night-1) 55%, var(--night-0) 100%);
+}
+
+/* ---------- Northern lights ---------- */
+
+.aurora {
+  position: absolute;
+  inset: -20% -30% auto;
+  height: 70%;
+  opacity: 1;
+}
+.aurora span {
+  position: absolute;
+  width: 70%;
+  height: 60%;
+  border-radius: 50%;
+  /* Pre-softened gradients instead of filter: blur() – cheap to animate. */
+  background: radial-gradient(closest-side, var(--c) 0%, transparent 100%);
+  animation: drift 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.aurora span:nth-child(1) {
+  --c: oklch(0.78 0.17 160 / 0.4);
+  left: 0;
+  top: 10%;
+}
+.aurora span:nth-child(2) {
+  --c: oklch(0.72 0.14 200 / 0.32);
+  left: 30%;
+  top: 0;
+  animation-duration: 34s;
+  animation-delay: -12s;
+}
+.aurora span:nth-child(3) {
+  --c: oklch(0.62 0.2 310 / 0.34);
+  left: 45%;
+  top: 25%;
+  animation-duration: 40s;
+  animation-delay: -20s;
+}
+
+@keyframes drift {
+  0% { transform: translate(0, 0) scale(1, 0.8) rotate(-8deg); }
+  50% { transform: translate(8%, 6%) scale(1.15, 1) rotate(4deg); }
+  100% { transform: translate(-6%, -4%) scale(0.95, 1.1) rotate(10deg); }
+}
+
+/* ---------- Stars ---------- */
+
+.stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1.5px;
+  height: 1.5px;
+  border-radius: 50%;
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+.stars:nth-of-type(2) {
+  width: 2px;
+  height: 2px;
+  animation-duration: 6s;
+  animation-delay: -2s;
+}
+.stars:nth-of-type(3) {
+  width: 2.6px;
+  height: 2.6px;
+  animation-duration: 8.5s;
+  animation-delay: -5s;
+}
+
+@keyframes twinkle {
+  from { opacity: 1; }
+  to { opacity: 0.35; }
+}
+
+/* ---------- Shooting stars ---------- */
+
+.shootingStar {
+  position: absolute;
+  top: 12%;
+  left: 70%;
+  width: 120px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, oklch(1 0 0 / 0.9), transparent);
+  opacity: 0;
+  transform-origin: left center;
+  animation: shoot 13s linear infinite;
+  animation-delay: 4s;
+}
+.shootingStar + .shootingStar {
+  top: 28%;
+  left: 40%;
+  animation-duration: 19s;
+  animation-delay: 11s;
+}
+
+@keyframes shoot {
+  0%, 93% { opacity: 0; transform: rotate(155deg) translateX(0) scaleX(0.3); }
+  94% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(155deg) translateX(320px) scaleX(1); }
+}
+
+/* ---------- Treeline ---------- */
+
+.trees {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 11vh;
+  min-height: 70px;
+}
+.trees path {
+  fill: oklch(0.09 0.03 285);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora span,
+  .stars,
+  .shootingStar {
+    animation: none;
+  }
+}

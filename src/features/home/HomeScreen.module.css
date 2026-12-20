@@ -1,0 +1,69 @@
+.home {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding: calc(var(--safe-top) + 12px) calc(var(--safe-right) + 16px) calc(var(--safe-bottom) + 90px)
+    calc(var(--safe-left) + 16px);
+}
+.home > * {
+  width: min(100%, 640px);
+  margin-inline: auto;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.greeting {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.date {
+  color: var(--text-faint);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.hero {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  margin-block: 4px 22px;
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(2.3rem, 10vw, 3rem);
+  font-weight: 650;
+  background: linear-gradient(180deg, oklch(0.99 0.02 95), oklch(0.88 0.08 290));
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 24px oklch(0.8 0.12 290 / 0.35));
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.grid[data-count='1'] {
+  grid-template-columns: 1fr;
+}
+/* An odd last card spans both columns, so it never sits alone in a corner. */
+.grid > li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}

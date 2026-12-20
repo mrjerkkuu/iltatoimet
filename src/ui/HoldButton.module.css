@@ -1,0 +1,48 @@
+.wrap {
+  position: relative;
+}
+
+.button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--surface-strong);
+  border: 1px solid var(--surface-border);
+  backdrop-filter: blur(12px);
+  color: var(--text-muted);
+  -webkit-touch-callout: none;
+  transition: color 200ms ease;
+}
+.holding {
+  color: var(--moon);
+}
+
+.ring {
+  position: absolute;
+  inset: -1px;
+  rotate: -90deg;
+  pointer-events: none;
+}
+.ring circle {
+  fill: none;
+  stroke: var(--moon);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.hint {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 5;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: oklch(0.3 0.07 285);
+  box-shadow: 0 10px 30px -10px oklch(0 0 0 / 0.6);
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+}

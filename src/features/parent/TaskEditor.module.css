@@ -1,0 +1,209 @@
+.editor {
+  display: grid;
+  /* minmax(0, …) stops the scrolling suggestion row from widening the column. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 0 16px 28px;
+}
+
+.list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  position: relative;
+  border-radius: var(--radius-md);
+  background: oklch(0.26 0.06 285 / 0.85);
+  border: 1px solid var(--surface-border);
+  backdrop-filter: blur(14px);
+  overflow: hidden;
+}
+
+.rowMain {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 4px;
+}
+
+.handle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 48px;
+  color: var(--text-faint);
+  cursor: grab;
+  /* Dragging must not scroll the page on touch screens. */
+  touch-action: none;
+}
+.handle:active {
+  cursor: grabbing;
+}
+
+.emojiButton {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: oklch(1 0 0 / 0.08);
+  font-size: 1.6rem;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 12px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: transparent;
+  font-weight: 800;
+  font-size: 1.05rem;
+  outline: none;
+  transition: border-color 200ms ease, background 200ms ease;
+}
+.input:focus {
+  border-color: var(--moon);
+  background: oklch(1 0 0 / 0.06);
+}
+.input::placeholder {
+  color: var(--text-faint);
+}
+
+.remove {
+  background: transparent;
+  border: 0;
+  color: var(--text-faint);
+}
+
+.assignees {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 12px 12px 48px;
+}
+
+.assignee {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px 3px 4px;
+  border-radius: 999px;
+  border: 1.5px solid oklch(1 0 0 / 0.12);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--text-faint);
+  text-decoration: line-through;
+  transition: all 200ms ease;
+}
+.assignee[aria-pressed='true'] {
+  border-color: oklch(0.8 0.12 var(--hue) / 0.6);
+  background: oklch(0.7 0.14 var(--hue) / 0.22);
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* ---------- Composer ---------- */
+
+.composer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: var(--radius-md);
+  border: 2px dashed oklch(1 0 0 / 0.18);
+}
+
+.addButton {
+  background: var(--moon);
+  color: oklch(0.25 0.06 285);
+  border: 0;
+}
+.addButton:disabled {
+  opacity: 0.35;
+}
+
+/* ---------- Suggestions ---------- */
+
+.suggestions {
+  display: grid;
+  gap: 8px;
+}
+
+.suggestionsTitle {
+  padding-left: 6px;
+  color: var(--text-faint);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+/* ---------- Emoji picker ---------- */
+
+.emojiGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+  gap: 8px;
+}
+
+.emojiOption {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 16px;
+  background: oklch(1 0 0 / 0.06);
+  border: 2px solid transparent;
+  font-size: 1.9rem;
+}
+.emojiOption[aria-pressed='true'] {
+  border-color: var(--moon);
+  background: oklch(0.9 0.12 92 / 0.15);
+}
+
+/* ---------- Undo toast ---------- */
+
+.toast {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: calc(var(--safe-bottom) + 96px);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 520px;
+  margin-inline: auto;
+  padding: 8px 8px 8px 18px;
+  border-radius: var(--radius-md);
+  background: oklch(0.32 0.07 285);
+  box-shadow: 0 20px 40px -16px oklch(0 0 0 / 0.7);
+  font-weight: 700;
+}
+
+.undo {
+  color: var(--moon);
+}

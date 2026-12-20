@@ -1,55 +1,56 @@
 # Iltatoimet
 
-Android-sovellus lasten iltatoimien seurantaan. Jokainen lapsi näkee oman eläinhahmonsa, joka täyttyy sitä mukaa kun iltatoimet tulevat tehdyiksi.
+Lasten iltatoimet leikiksi. Jokaisella lapsella on oma eläin, joka täyttyy väreillä sitä mukaa kuin iltatoimet tulevat tehdyiksi. Kun kaikki on tehty, eläin nukahtaa ja lapsi saa tähden.
+
+Sovellus toimii Android-sovelluksena (Capacitor) ja selaimeen asennettavana PWA-sovelluksena, myös ilman verkkoyhteyttä.
 
 ## Ominaisuudet
 
-- Usean lapsen tuki — jokaisella oma hahmo, väri ja eläin
-- Räätälöitävät iltatoimitehtävät järjestyksessä
-- Eläinhahmo täyttyy edistymisen myötä ja laukaisee konfetit kun kaikki on tehty
-- Edistyminen tallentuu automaattisesti puhelimeen
-- Toimii myös selaimessa (PWA)
+| Alue | Mitä se tekee |
+|---|---|
+| Eläinhahmot | 10 eläintä ja 8 väriä. Neste aaltoilee ylöspäin, silmät painuvat uneliaiksi, ja lopuksi eläin nukahtaa (Zzz). |
+| Iltatoimet | Isot kosketuskortit, ”Nyt”-merkki seuraavassa tehtävässä ja tehdyt siirtyvät listan loppuun. |
+| Palkinto | Juhlanäkymä, konfetti, soittorasiamelodia ja tähti viikkonäkymään. Putket lasketaan (”3 iltaa putkeen!”). |
+| Palaute | Jokainen rasti soittaa seuraavan sävelen, ja puhelin värähtää. Molemmat saa pois asetuksista. |
+| Uusi ilta | Rastit nollautuvat automaattisesti klo 4.00. |
+| Aikuisille | Asetuksiin pääsee pitämällä nappia pohjassa, joten lapsi ei avaa niitä vahingossa. |
+| Tehtävät | Järjestä raahaamalla, valitse kuva, piilota tehtävä yksittäiseltä lapselta ja kumoa poisto. |
+| Saavutettavuus | Ruudunlukijatekstit, näppäimistötuki ja kunnioittaa käyttöjärjestelmän ”vähennä liikettä” -asetusta. |
+| Tietosuoja | Kaikki tiedot tallennetaan vain laitteeseen. |
 
-## Käyttö
-
-**Ensimmäinen käynnistys**
-1. Valitse lasten lukumäärä
-2. Anna jokaiselle lapselle nimi, eläin ja väri
-3. Muokkaa iltatoimilista haluamaksesi (tai jätä oletukset)
-
-**Iltatoimet**
-- Napauta lapsen korttia etusivulla
-- Ruksi tehtävät sitä mukaa kuin ne tehdään — eläinhahmo täyttyy
-- Kun kaikki on tehty, tulee konfettisuihku
-
-**Asetukset (etusivun hampurilaisvalikko)**
-- Muokkaa lapsia — lisää, poista tai muuta nimen/eläimen/värin
-- Muokkaa tehtäviä — lisää, poista tai järjestä tehtäviä uudelleen
-- Tyhjennä edistyminen — nollaa kaikki tänä iltana tehdyt
+Vanhan version lapset ja tehtävät siirtyvät automaattisesti uuteen versioon.
 
 ## Kehitys
 
 ```bash
 npm install
-npm run dev          # Dev-palvelin osoitteessa localhost:5173
-npm run build        # Tuotantobuild → dist/
-npm run lint         # ESLint
-npm run cap:sync     # Build + synkkaa web-tiedostot Androidille
+npm run dev          # Kehityspalvelin: http://localhost:5173
+npm run check        # Tyyppitarkistus + ESLint + testit
+npm run build        # Tuotantoversio → dist/
+npm run preview      # Tuotantoversion esikatselu (PWA + offline)
+npm run cap:sync     # Build + synkronointi Android-projektiin
 npm run cap:android  # Avaa Android Studio
 ```
 
-Debug-APK:n buildaaminen `cap:sync`-ajon jälkeen:
+Kehityspalvelimessa osoite `http://localhost:5173/?gallery` näyttää kaikki eläimet eri täyttöasteilla.
+
+Debug-APK `cap:sync`-ajon jälkeen:
 
 ```bash
 cd android && ./gradlew assembleDebug
-# APK → android/app/build/outputs/apk/debug/app-debug.apk
-adb install android/app/build/outputs/apk/debug/app-debug.apk
+adb install app/build/outputs/apk/debug/app-debug.apk
 ```
 
 ## Teknologia
 
-- React 19 + Vite 8
-- Capacitor 8 (Android-paketointi)
-- Capacitor Preferences (tallennus)
-- Web Audio API (äänet)
-- Ei TypeScriptiä, ei ulkoisia UI-kirjastoja
+| Osa | Valinta |
+|---|---|
+| Käyttöliittymä | React 19 + React Compiler, TypeScript (strict) |
+| Build | Vite 8, vite-plugin-pwa (Workbox) |
+| Tila | Zustand + persist → Capacitor Preferences |
+| Reititys | wouter (hash-reitit) |
+| Animaatiot | Motion, CSS (`@starting-style`, OKLCH-värit) |
+| Natiivi | Capacitor 8: App, Haptics, Preferences |
+| Testit | Vitest + Testing Library |
+
+Arkkitehtuuri ja takaisin-napin toteutus on kuvattu tarkemmin tiedostossa [CLAUDE.md](CLAUDE.md).

@@ -1,0 +1,36 @@
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  width: 100%;
+  margin: 6px 0;
+  padding: 10px 6px;
+  border-radius: var(--radius-md);
+  background: oklch(1 0 0 / 0.06);
+  list-style: none;
+}
+
+.day {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+}
+
+.star {
+  display: grid;
+  place-items: center;
+  color: oklch(1 0 0 / 0.25);
+}
+.day[data-earned='true'] .star {
+  color: var(--moon);
+  filter: drop-shadow(0 0 6px var(--moon-glow));
+}
+
+.label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--text-faint);
+}
+.day[data-today='true'] .label {
+  color: var(--text);
+}

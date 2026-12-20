@@ -1,0 +1,28 @@
+.bar {
+  display: flex;
+  gap: 4px;
+  height: 8px;
+}
+
+.segment {
+  position: relative;
+  flex: 1;
+  border-radius: 4px;
+  overflow: hidden;
+  background: oklch(1 0 0 / 0.12);
+}
+.segment::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, oklch(0.86 0.12 var(--hue)), oklch(0.74 0.16 var(--hue)));
+  box-shadow: 0 0 10px oklch(0.8 0.14 var(--hue) / 0.8);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 500ms var(--spring);
+  transition-delay: inherit;
+}
+.segment[data-done='true']::after {
+  transform: scaleX(1);
+}
